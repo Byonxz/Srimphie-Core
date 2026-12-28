@@ -1,0 +1,12 @@
+.venv/
+copas.txt
+try/
+recordings/
+captures/
+gps_data.json
+.env
+.giosaveOBYeoQ
+.giosaveVSyE9L
+core
+__pycache__
+upload.log

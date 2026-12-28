@@ -1,0 +1,149 @@
+base,base_nombre,muestra_mendeley,cuadro,archivo,cefalotorax_cm,longitud_cm,peso_g,cohorte_peso,id_trabajo_p3,n_cuadros_disponibles,etiqueta_en_disputa,px_por_cm_base
+DB1,Granja industrial 1,1,73,M1_s01_frame73.png,,12.2,33.0,adulto,DB1_s1,75,False,24.784
+DB1,Granja industrial 1,2,12,M1_s02_frame12.png,,14.4,33.0,adulto,DB1_s2,20,False,24.784
+DB1,Granja industrial 1,3,9,M1_s03_frame09.png,,12.24,31.0,adulto,DB1_s3,20,False,24.784
+DB1,Granja industrial 1,6,18,M1_s06_frame18.png,,12.36,32.0,adulto,DB1_s4,20,False,24.784
+DB1,Granja industrial 1,7,13,M1_s07_frame13.png,,10.44,23.0,adulto,DB1_s5,20,False,24.784
+DB1,Granja industrial 1,8,17,M1_s08_frame17.png,,11.97,32.0,adulto,DB1_s6,20,False,24.784
+DB1,Granja industrial 1,9,17,M1_s09_frame17.png,,13.64,40.0,adulto,DB1_s7,20,False,24.784
+DB1,Granja industrial 1,10,3,M1_s10_frame03.png,,12.19,32.0,adulto,DB1_s8,20,False,24.784
+DB1,Granja industrial 1,11,6,M1_s11_frame06.png,,12.19,30.0,adulto,DB1_s9,20,False,24.784
+DB1,Granja industrial 1,12,17,M1_s12_frame17.png,,13.16,41.0,adulto,DB1_s10,20,False,24.784
+DB1,Granja industrial 1,13,5,M1_s13_frame05.png,,11.27,27.0,adulto,DB1_s11,20,False,24.784
+DB1,Granja industrial 1,14,1,M1_s14_frame01.png,,12.3,36.0,adulto,DB1_s12,20,False,24.784
+DB1,Granja industrial 1,15,19,M1_s15_frame19.png,,10.9,25.0,adulto,DB1_s13,20,False,24.784
+DB1,Granja industrial 1,16,4,M1_s16_frame04.png,,12.78,34.0,adulto,DB1_s14,20,False,24.784
+DB1,Granja industrial 1,17,6,M1_s17_frame06.png,,12.09,30.0,adulto,DB1_s15,20,False,24.784
+DB1,Granja industrial 1,18,1,M1_s18_frame01.png,,11.33,31.0,adulto,DB1_s16,20,False,24.784
+DB1,Granja industrial 1,19,3,M1_s19_frame03.png,,12.58,35.0,adulto,DB1_s17,20,False,24.784
+DB1,Granja industrial 1,21,1,M1_s21_frame01.png,,10.68,27.0,adulto,DB1_s18,20,False,24.784
+DB2,"Granja industrial 2, ciclo 1",1,40,M2_s01_frame40.png,3.32,10.5,22.0,adulto,DB2_s1,45,False,26.402
+DB2,"Granja industrial 2, ciclo 1",2,5,M2_s02_frame05.png,3.5,11.5,29.0,adulto,DB2_s2,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",3,1,M2_s03_frame01.png,3.19,11.0,27.0,adulto,DB2_s3,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",4,23,M2_s04_frame23.png,3.41,11.5,32.0,adulto,DB2_s4,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",5,37,M2_s05_frame37.png,3.4,11.5,32.0,adulto,DB2_s5,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",6,13,M2_s06_frame13.png,3.58,11.9,37.0,adulto,DB2_s6,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",7,39,M2_s07_frame39.png,3.68,12.2,38.0,adulto,DB2_s7,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",8,37,M2_s08_frame37.png,3.88,12.2,39.0,adulto,DB2_s8,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",9,36,M2_s09_frame36.png,3.62,11.0,30.0,adulto,DB2_s9,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",12,9,M2_s12_frame09.png,3.35,11.0,29.0,adulto,DB2_s12,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",13,19,M2_s13_frame19.png,3.59,11.0,30.0,adulto,DB2_s13,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",14,36,M2_s14_frame36.png,3.72,11.7,35.0,adulto,DB2_s14,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",15,10,M2_s15_frame10.png,3.54,11.6,33.0,adulto,DB2_s15,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",16,4,M2_s16_frame04.png,3.89,12.3,38.0,adulto,DB2_s16,39,False,26.402
+DB2,"Granja industrial 2, ciclo 1",17,1,M2_s17_frame01.png,3.49,11.6,31.0,adulto,DB2_s17,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",18,32,M2_s18_frame32.png,3.17,10.7,30.0,adulto,DB2_s18,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",19,5,M2_s19_frame05.png,3.3,11.4,32.0,adulto,DB2_s19,40,False,26.402
+DB2,"Granja industrial 2, ciclo 1",20,15,M2_s20_frame15.png,3.46,11.5,31.0,adulto,DB2_s20,29,False,26.402
+DB2,"Granja industrial 2, ciclo 1",21,17,M2_s21_frame17.png,3.38,11.0,30.0,adulto,DB2_s21,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",22,21,M2_s22_frame21.png,2.96,10.0,20.0,adulto,DB2_s22,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",23,30,M2_s23_frame30.png,3.0,11.5,30.0,adulto,DB2_s23,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",25,30,M2_s25_frame30.png,3.37,10.7,31.0,adulto,DB2_s25,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",26,17,M2_s26_frame17.png,3.35,11.5,35.0,adulto,DB2_s26,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",27,17,M2_s27_frame17.png,3.28,11.7,32.0,adulto,DB2_s27,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",28,12,M2_s28_frame12.png,3.47,11.6,39.0,adulto,DB2_s28,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",29,11,M2_s29_frame11.png,3.32,11.7,31.0,adulto,DB2_s29,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",30,2,M2_s30_frame02.png,3.38,11.5,30.0,adulto,DB2_s30,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",32,18,M2_s32_frame18.png,3.31,11.6,30.0,adulto,DB2_s32,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",33,30,M2_s33_frame30.png,3.31,11.5,33.0,adulto,DB2_s33,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",34,4,M2_s34_frame04.png,3.4,11.5,32.0,adulto,DB2_s34,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",36,10,M2_s36_frame10.png,3.3,12.3,36.0,adulto,DB2_s36,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",37,1,M2_s37_frame01.png,3.4,11.0,27.0,adulto,DB2_s37,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",38,18,M2_s38_frame18.png,3.4,11.8,32.0,adulto,DB2_s38,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",39,18,M2_s39_frame18.png,3.3,11.5,28.0,adulto,DB2_s39,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",40,14,M2_s40_frame14.png,3.4,11.5,33.0,adulto,DB2_s40,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",41,14,M2_s41_frame14.png,3.2,10.9,27.0,adulto,DB2_s41,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",42,4,M2_s42_frame04.png,3.4,11.5,27.0,adulto,DB2_s42,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",46,1,M2_s46_frame01.png,3.5,11.8,36.0,adulto,DB2_s46,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",47,12,M2_s47_frame12.png,3.4,11.5,35.0,adulto,DB2_s47,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",48,10,M2_s48_frame10.png,3.3,11.7,36.0,adulto,DB2_s48,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",49,11,M2_s49_frame11.png,3.2,11.2,31.0,adulto,DB2_s49,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",50,18,M2_s50_frame18.png,3.3,11.4,28.0,adulto,DB2_s50,29,False,26.402
+DB2,"Granja industrial 2, ciclo 1",51,5,M2_s51_frame05.png,3.5,11.0,29.0,adulto,DB2_s51,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",52,28,M2_s52_frame28.png,3.7,11.6,33.0,adulto,DB2_s52,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",53,2,M2_s53_frame02.png,3.5,11.7,35.0,adulto,DB2_s53,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",54,1,M2_s54_frame01.png,3.4,11.1,29.0,adulto,DB2_s54,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",55,28,M2_s55_frame28.png,3.5,12.0,33.0,adulto,DB2_s55,30,False,26.402
+DB2,"Granja industrial 2, ciclo 1",58,28,M2_s58_frame28.png,3.4,11.5,35.0,adulto,DB2_s58,30,False,26.402
+DB3,"Granja industrial 2, ciclo 2",1,22,M3_s01_frame22.png,3.84,12.5,37.0,adulto,DB3_s1,39,False,27.605
+DB3,"Granja industrial 2, ciclo 2",3,4,M3_s03_frame04.png,3.59,11.5,36.5,adulto,DB3_s3,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",4,33,M3_s04_frame33.png,3.12,10.6,25.0,adulto,DB3_s4,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",5,16,M3_s05_frame16.png,3.31,11.3,29.0,adulto,DB3_s5,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",6,27,M3_s06_frame27.png,3.58,12.0,35.0,adulto,DB3_s6,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",7,3,M3_s07_frame03.png,3.23,10.5,27.0,adulto,DB3_s7,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",8,26,M3_s08_frame26.png,3.62,11.5,33.0,adulto,DB3_s8,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",9,40,M3_s09_frame40.png,2.95,9.4,17.0,adulto,DB3_s9,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",11,69,M3_s11_frame69.png,3.63,11.8,36.0,adulto,DB3_s11,80,False,27.605
+DB3,"Granja industrial 2, ciclo 2",12,5,M3_s12_frame05.png,3.51,11.0,32.0,adulto,DB3_s12,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",13,26,M3_s13_frame26.png,3.25,11.0,28.0,adulto,DB3_s13,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",14,22,M3_s14_frame22.png,3.28,10.3,26.0,adulto,DB3_s14,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",15,34,M3_s15_frame34.png,3.61,11.3,32.0,adulto,DB3_s15,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",16,11,M3_s16_frame11.png,3.27,10.2,26.0,adulto,DB3_s16,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",17,31,M3_s17_frame31.png,3.46,11.3,33.0,adulto,DB3_s17,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",18,4,M3_s18_frame04.png,3.61,12.0,38.0,adulto,DB3_s18,40,False,27.605
+DB3,"Granja industrial 2, ciclo 2",20,24,M3_s20_frame24.png,3.32,11.1,30.0,adulto,DB3_s20,30,False,27.605
+DB3,"Granja industrial 2, ciclo 2",21,20,M3_s21_frame20.png,3.3,11.5,36.0,adulto,DB3_s21,30,False,27.605
+DB3,"Granja industrial 2, ciclo 2",23,1,M3_s23_frame01.png,3.37,11.5,30.0,adulto,DB3_s23,30,False,27.605
+DB3,"Granja industrial 2, ciclo 2",24,18,M3_s24_frame18.png,3.62,11.2,28.0,adulto,DB3_s24,30,False,27.605
+DB3,"Granja industrial 2, ciclo 2",26,19,M3_s26_frame19.png,3.35,11.4,28.0,adulto,DB3_s26,30,False,27.605
+DB3,"Granja industrial 2, ciclo 2",27,30,M3_s27_frame30.png,3.45,11.4,34.0,adulto,DB3_s27,30,False,27.605
+DB3,"Granja industrial 2, ciclo 2",28,23,M3_s28_frame23.png,3.47,11.4,38.0,adulto,DB3_s28,30,False,27.605
+DB3,"Granja industrial 2, ciclo 2",29,15,M3_s29_frame15.png,3.52,11.7,33.0,adulto,DB3_s29,30,False,27.605
+DB3,"Granja industrial 2, ciclo 2",31,29,M3_s31_frame29.png,3.32,11.5,32.0,adulto,DB3_s31,30,False,27.605
+DB3,"Granja industrial 2, ciclo 2",33,8,M3_s33_frame08.png,3.2,11.0,25.0,adulto,DB3_s33,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",34,2,M3_s34_frame02.png,3.3,11.0,25.0,adulto,DB3_s34,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",35,29,M3_s35_frame29.png,3.3,11.0,29.0,adulto,DB3_s35,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",36,10,M3_s36_frame10.png,3.5,11.5,33.0,adulto,DB3_s36,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",37,28,M3_s37_frame28.png,3.3,11.4,33.0,adulto,DB3_s37,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",38,6,M3_s38_frame06.png,3.3,11.5,30.0,adulto,DB3_s38,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",39,3,M3_s39_frame03.png,3.7,12.0,35.0,adulto,DB3_s39,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",40,29,M3_s40_frame29.png,3.2,11.0,28.0,adulto,DB3_s40,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",41,2,M3_s41_frame02.png,3.3,11.3,32.0,adulto,DB3_s41,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",42,21,M3_s42_frame21.png,3.2,11.0,29.0,adulto,DB3_s42,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",43,2,M3_s43_frame02.png,3.0,10.0,20.0,adulto,DB3_s43,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",44,16,M3_s44_frame16.png,3.5,12.0,33.0,adulto,DB3_s44,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",45,16,M3_s45_frame16.png,2.2,7.5,9.0,juvenil,DB3_s45,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",46,30,M3_s46_frame30.png,3.2,11.2,31.0,adulto,DB3_s46,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",47,22,M3_s47_frame22.png,3.5,11.5,35.0,adulto,DB3_s47,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",48,3,M3_s48_frame03.png,3.6,12.0,36.0,adulto,DB3_s48,30,True,27.605
+DB3,"Granja industrial 2, ciclo 2",49,12,M3_s49_frame12.png,3.2,11.4,30.0,adulto,DB3_s49,30,True,27.605
+DB4,Estanque academico S1,1,42,M4_s01_frame42.png,3.0,8.5,9.0,juvenil,DB4_s1,65,False,25.632
+DB4,Estanque academico S1,2,30,M4_s02_frame30.png,3.2,8.2,9.0,juvenil,DB4_s2,30,False,25.632
+DB4,Estanque academico S1,3,25,M4_s03_frame25.png,3.3,8.1,8.0,juvenil,DB4_s3,30,False,25.632
+DB4,Estanque academico S1,4,7,M4_s04_frame07.png,3.3,9.0,12.0,juvenil,DB4_s4,30,False,25.632
+DB4,Estanque academico S1,5,30,M4_s05_frame30.png,3.0,8.5,10.0,juvenil,DB4_s5,30,False,25.632
+DB4,Estanque academico S1,6,28,M4_s06_frame28.png,3.3,9.0,12.0,juvenil,DB4_s6,30,False,25.632
+DB4,Estanque academico S1,7,10,M4_s07_frame10.png,2.9,7.9,8.0,juvenil,DB4_s7,30,False,25.632
+DB4,Estanque academico S1,8,4,M4_s08_frame04.png,2.9,8.1,9.0,juvenil,DB4_s8,30,False,25.632
+DB4,Estanque academico S1,9,5,M4_s09_frame05.png,2.9,8.1,8.0,juvenil,DB4_s9,30,False,25.632
+DB4,Estanque academico S1,10,30,M4_s10_frame30.png,3.01,8.44,9.0,juvenil,DB4_s10,30,False,25.632
+DB4,Estanque academico S1,11,29,M4_s11_frame29.png,3.08,8.36,10.0,juvenil,DB4_s11,30,False,25.632
+DB4,Estanque academico S1,12,1,M4_s12_frame01.png,2.89,8.18,9.0,juvenil,DB4_s12,30,False,25.632
+DB4,Estanque academico S1,13,2,M4_s13_frame02.png,3.07,8.63,10.0,juvenil,DB4_s13,30,False,25.632
+DB4,Estanque academico S1,14,5,M4_s14_frame05.png,2.89,7.87,7.0,juvenil,DB4_s14,30,False,25.632
+DB4,Estanque academico S1,15,30,M4_s15_frame30.png,2.56,7.36,7.0,juvenil,DB4_s15,30,False,25.632
+DB4,Estanque academico S1,16,5,M4_s16_frame05.png,2.75,7.36,7.0,juvenil,DB4_s16,30,False,25.632
+DB4,Estanque academico S1,17,5,M4_s17_frame05.png,3.1,8.5,10.0,juvenil,DB4_s17,30,False,25.632
+DB4,Estanque academico S1,18,15,M4_s18_frame15.png,2.58,7.56,7.0,juvenil,DB4_s18,35,False,25.632
+DB4,Estanque academico S1,19,1,M4_s19_frame01.png,2.75,7.95,9.0,juvenil,DB4_s19,30,False,25.632
+DB4,Estanque academico S1,20,3,M4_s20_frame03.png,3.04,8.5,9.0,juvenil,DB4_s20,25,False,25.632
+DB5,Estanque academico S2,1,22,M5_s01_frame22.png,2.85,8.26,9.0,juvenil,DB5_s1,35,False,26.634
+DB5,Estanque academico S2,2,3,M5_s02_frame03.png,2.78,8.1,8.0,juvenil,DB5_s2,30,False,26.634
+DB5,Estanque academico S2,3,2,M5_s03_frame02.png,3.08,8.73,11.0,juvenil,DB5_s3,30,False,26.634
+DB5,Estanque academico S2,4,47,M5_s04_frame47.png,2.69,7.96,7.0,juvenil,DB5_s4,50,False,26.634
+DB5,Estanque academico S2,5,25,M5_s05_frame25.png,3.01,8.34,6.0,juvenil,DB5_s5,30,False,26.634
+DB5,Estanque academico S2,6,21,M5_s06_frame21.png,2.96,8.14,9.0,juvenil,DB5_s6,35,False,26.634
+DB5,Estanque academico S2,7,16,M5_s07_frame16.png,3.05,8.5,10.0,juvenil,DB5_s7,29,False,26.634
+DB5,Estanque academico S2,8,30,M5_s08_frame30.png,3.0,8.29,9.0,juvenil,DB5_s8,30,False,26.634
+DB5,Estanque academico S2,9,29,M5_s09_frame29.png,3.02,8.11,9.0,juvenil,DB5_s9,30,False,26.634
+DB5,Estanque academico S2,10,15,M5_s10_frame15.png,2.82,8.28,9.0,juvenil,DB5_s10,30,False,26.634
+DB5,Estanque academico S2,11,2,M5_s11_frame02.png,2.98,8.47,10.0,juvenil,DB5_s11,32,False,26.634
+DB5,Estanque academico S2,12,15,M5_s12_frame15.png,2.59,7.25,7.0,juvenil,DB5_s12,30,False,26.634
+DB5,Estanque academico S2,13,30,M5_s13_frame30.png,3.17,8.98,11.0,juvenil,DB5_s13,30,False,26.634
+DB5,Estanque academico S2,14,30,M5_s14_frame30.png,2.9,7.94,8.0,juvenil,DB5_s14,30,False,26.634
+DB5,Estanque academico S2,15,26,M5_s15_frame26.png,3.35,8.97,11.0,juvenil,DB5_s15,60,False,26.634
+DB5,Estanque academico S2,16,3,M5_s16_frame03.png,3.0,8.25,9.0,juvenil,DB5_s16,30,False,26.634
+DB5,Estanque academico S2,17,10,M5_s17_frame10.png,3.05,8.34,10.0,juvenil,DB5_s17,30,False,26.634
+DB5,Estanque academico S2,18,25,M5_s18_frame25.png,3.23,8.85,11.0,juvenil,DB5_s18,30,False,26.634
+DB5,Estanque academico S2,19,30,M5_s19_frame30.png,2.87,8.07,9.0,juvenil,DB5_s19,30,False,26.634
+DB5,Estanque academico S2,20,19,M5_s20_frame19.png,2.76,7.56,7.0,juvenil,DB5_s20,30,False,26.634

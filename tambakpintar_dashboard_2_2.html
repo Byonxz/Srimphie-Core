@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tambakPINTAR — IoT & Shrimpie CV v2.4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+<body>
+  <!-- =====================================================================
+       HERO SECTION (TAMPILAN AWAL TAMBAKPINTAR)
+  ====================================================================== -->
+  <section id="tpHero" class="tp-hero" aria-label="Beranda tambakPINTAR">
+    <div class="tp-hero-inner">
+      <header class="tp-hero-nav">
+        <a href="#tpHero" class="tp-hero-brand">
+          <img src="logo.png" alt="Logo tambakPINTAR" class="tp-hero-logo-img" onerror="this.style.display='none'" />
+          <span>tambakPINTAR</span>
+        </a>
+        <div class="tp-hero-nav-actions">
+          <button id="btnHeroLoginToggle" type="button" class="tp-hero-cta-pill">Masuk</button>
+        </div>
+      </header>
+
+      <div class="tp-hero-grid">
+        <div class="tp-hero-copy">
+          <div class="tp-hero-badge" data-i18n="heroBadge">Smart Aquaculture • Shrimpie CV &amp; IoT</div>
+          <h1 class="tp-hero-title">
+            Budidaya Tambak.<br />
+            <span class="tp-hero-accent">Cerdas &amp; Terukur.</span>
+          </h1>
+          <p class="tp-hero-desc" data-i18n="heroDesc">
+            Kami merancang sistem pemantauan anco cerdas berbasis visi komputer YOLOv8, telemetri IoT, dan rekomendasi budidaya untuk tambak udang modern — hari ini dan untuk panen berkelanjutan.
+          </p>
+          <div class="tp-hero-actions">
+            <button id="btnExploreSolutions" type="button" class="tp-btn-blue" data-i18n="heroCta">Mulai Pantau Kolam</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       LOGIN GATE / MODAL AUTENTIKASI (DITAMPILKAN SAAT DIKLIK)
+  ====================================================================== -->
+  <div id="loginGate" class="login-gate hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="logo.png" alt="Logo tambakPINTAR" class="login-logo-img" onerror="this.style.display='none'" />
+        <div>
+          <span class="login-brand-name">tambakPINTAR</span>
+          <span class="login-brand-sub">IoT &amp; Shrimpie CV v2.4</span>
+        </div>
+      </div>
+
+      <div class="login-live-clock">
+        <span id="loginLiveDate">Saturday, December 5, 2026</span>
+        <strong id="loginLiveTime" class="mono">08:55:00</strong>
+      </div>
+
+      <h1 id="loginTitle" class="login-title">Masuk ke Dasbor</h1>
+      <p class="login-desc">Masuk menggunakan akun terdaftar Anda atau Google untuk mengakses dasbor tambak.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="tabAuthLogin" type="button" class="auth-tab active" role="tab" aria-selected="true">Masuk</button>
+        <button id="tabAuthRegister" type="button" class="auth-tab" role="tab" aria-selected="false">Daftar Akun</button>
+      </div>
+
+      <div id="authFeedback" class="auth-feedback hidden" role="alert"></div>
+
+      <form id="localLoginForm" class="auth-form" novalidate>
+        <label class="auth-field">
+          <span>Email</span>
+          <input id="loginEmail" type="email" placeholder="nama@email.com" autocomplete="email" required />
+        </label>
+        <label class="auth-field">
+          <span>Password</span>
+          <input id="loginPassword" type="password" placeholder="Masukkan password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn-primary-full">Masuk ke Dasbor</button>
+      </form>
+
+      <form id="localRegisterForm" class="auth-form hidden" novalidate>
+        <label class="auth-field">
+          <span>Nama Lengkap</span>
+          <input id="regName" type="text" placeholder="Contoh: Rafli Ardi" autocomplete="name" required />
+        </label>
+        <label class="auth-field">
+          <span>Email</span>
+          <input id="regEmail" type="email" placeholder="nama@email.com" autocomplete="email" required />
+        </label>
+        <label class="auth-field">
+          <span>Password (min. 6 karakter)</span>
+          <input id="regPassword" type="password" placeholder="Buat password" autocomplete="new-password" minlength="6" required />
+        </label>
+        <button type="submit" class="btn-primary-full">Daftar &amp; Masuk</button>
+      </form>
+
+      <div class="auth-divider"><span>atau</span></div>
+
+      <div class="google-btn-wrap">
+        <div id="googleSignInBtn"></div>
+      </div>
+
+      <div style="margin-top:12px;text-align:center;">
+        <button id="btnBackToHero" type="button" class="link-btn">Tutup Modal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL PENCARIAN CEPAT (CTRL + K)
+  ====================================================================== -->
+  <div id="searchModal" class="search-modal hidden" role="dialog" aria-modal="true" aria-label="Pencarian Cepat">
+    <div class="search-modal-card">
+      <div class="search-input-row">
+        <span class="search-tag-label">Cari</span>
+        <input id="quickSearchInput" type="text" placeholder="Ketik menu, kolam, atau tab (mis. WebGIS, AI, Analisis)..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul id="quickSearchResults" class="search-results-list"></ul>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APLIKASI UTAMA (DASHBOARD)
+  ====================================================================== -->
+  <div id="appShell" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnBrandScrollTop" type="button" class="brand-logo" title="Kembali ke atas">
+          <img src="logo.png" alt="Logo tambakPINTAR" class="brand-logo-img" onerror="this.style.display='none'" />
+          <span class="brand-wordmark"><strong>tambak</strong>PINTAR</span>
+        </button>
+
+        <nav class="top-nav" aria-label="Navigasi Utama">
+          <button type="button" class="top-nav-item active" data-view="beranda" data-i18n="navHome">Beranda</button>
+          <button type="button" class="top-nav-item" data-view="webgis" data-i18n="navWebgis">WebGIS</button>
+          <button type="button" class="top-nav-item" data-view="ai" data-i18n="navAi">Rekomendasi AI</button>
+          <button type="button" class="top-nav-item" data-view="riwayat" data-i18n="navHistory">Riwayat</button>
+          <button type="button" class="top-nav-item" data-view="pengaturan" data-i18n="navSettings">Pengaturan</button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnSearchTrigger" type="button" class="pill-btn search-pill" title="Pencarian Cepat (Ctrl+K)">
+          <span data-i18n="searchPlaceholder">Cari...</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <div class="notif-wrap">
+          <button id="btnNotif" type="button" class="pill-btn notif-btn" title="Notifikasi">
+            <span>Notif</span>
+            <span id="notifCount" class="notif-badge">0</span>
+          </button>
+          <div id="notifDropdown" class="notif-dropdown hidden">
+            <div class="notif-head">
+              <strong>Notifikasi Sistem</strong>
+              <button id="btnClearNotif" type="button" class="link-btn">Tandai dibaca</button>
+            </div>
+            <ul id="notifList" class="notif-list">
+              <li>
+                <span class="dot-green"></span>
+                <div>
+                  <p>Sistem siap. Tambahkan lokasi kolam di menu Pengaturan untuk mulai memantau.</p>
+                  <small>Sistem</small>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <button id="btnThemeToggle" type="button" class="pill-btn" title="Ganti Tema">
+          <span id="themeLabelText">Terang</span>
+        </button>
+
+        <button id="btnLangToggle" type="button" class="pill-btn" title="Ganti Bahasa">
+          <strong>ID</strong>
+        </button>
+
+        <button id="btnRefresh" type="button" class="live-timer-pill" title="Segarkan data sekarang">
+          <span class="live-dot"></span>
+          <span>Live</span>
+          <strong id="refreshTimer" class="mono refresh-text">5s</strong>
+        </button>
+
+        <div id="headerUserChip" class="user-chip" title="Akun Pengguna">
+          <span id="headerUserAvatar" class="user-avatar">TP</span>
+          <div class="user-meta">
+            <strong id="headerUserName">Pengguna</strong>
+            <small id="headerUserEmail">Mode Publik</small>
+          </div>
+          <button id="btnLogout" type="button" class="logout-mini-btn">Masuk</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <main class="main-content">
+        <!-- ==================== VIEW 1: BERANDA ==================== -->
+        <section id="view-beranda" class="page-view active">
+          <div class="hero-banner">
+            <div class="hero-banner-left">
+              <span id="heroDateBadge" class="hero-date-pill">5 Desember 2026 • Belum ada lokasi</span>
+              <h1 id="heroGreeting" class="hero-title">Selamat Datang, Pengguna</h1>
+              <p class="hero-subtitle" data-i18n="bannerSub">Pemantauan &amp; Analisis Budidaya Udang Vaname Berbasis Visi Komputer &amp; IoT</p>
+            </div>
+            <div class="hero-right-clock">
+              <span id="clockDate">Saturday, December 5, 2026</span>
+              <strong id="clockTime" class="mono">08:55</strong>
+            </div>
+          </div>
+
+          <div class="status-strip">
+            <div class="status-pills-left">
+              <button id="pillYolo" type="button" class="chip-pill chip-off" title="Klik untuk cek koneksi Python YOLOv8 bridge">
+                <span class="chip-dot"></span>
+                <span>Python YOLOv8: OFF</span>
+              </button>
+              <button id="pillAiDetect" type="button" class="chip-pill chip-on" title="Status Deteksi AI">
+                <span class="chip-dot"></span>
+                <span>Deteksi AI: ON</span>
+              </button>
+              <button id="devicePillTrigger" type="button" class="chip-pill chip-device" title="Detail UUID Perangkat">
+                <span id="devicePillLabel">Device: Shrimpie 1</span>
+              </button>
+            </div>
+
+            <div class="status-pills-right">
+              <span class="gateway-badge">
+                <span class="dot-green" style="margin-top:0;"></span>
+                <span id="gatewayStatusLabel">Gateway Online • Unit Shrimpie 1</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="subtabs-bar" role="tablist" aria-label="Submenu Beranda">
+            <button type="button" class="subtab active" role="tab" aria-selected="true" data-subtab="aktivitas" data-i18n="tabActivity">Aktivitas &amp; Kamera Anco</button>
+            <button type="button" class="subtab" role="tab" aria-selected="false" data-subtab="kualitasair" data-i18n="tabWaterQuality">Kualitas Air</button>
+            <button type="button" class="subtab" role="tab" aria-selected="false" data-subtab="rekomendasi" data-i18n="tabRec">Rekomendasi Penanganan</button>
+            <button type="button" class="subtab" role="tab" aria-selected="false" data-subtab="analisis" data-i18n="tabAnalysis">Analisis Pertumbuhan</button>
+            <button type="button" class="subtab" role="tab" aria-selected="false" data-subtab="peta" data-i18n="tabMap">Peta &amp; Lokasi Tambak</button>
+          </div>
+
+          <!-- SUBTAB 1: AKTIVITAS & KAMERA ANCO -->
+          <div id="panel-aktivitas" class="tab-panel active">
+            <div class="monitoring-grid">
+              <div class="camera-card">
+                <div class="camera-card-head">
+                  <div class="cam-title-group">
+                    <span class="dot-green" style="margin-top:0;"></span>
+                    <strong>Live Feed Kamera Anco</strong>
+                    <span class="cam-sub">• Stream Real-Time</span>
+                  </div>
+                  <button id="btnToggleCam" type="button" class="btn-outline-sm">Aktifkan Kamera Laptop</button>
+                </div>
+
+                <div class="camera-viewport">
+                  <div class="camera-hud-top">
+                    <span id="hudStats" class="hud-badge">REC &nbsp;|&nbsp; FPS: 0.0 &bull; AVG: 0.00</span>
+                    <span id="hudTimestamp" class="hud-badge">2026-12-05 08:55:00</span>
+                  </div>
+
+                  <video id="webcamVideo" class="camera-media hidden" autoplay playsinline muted></video>
+                  <img id="pythonStreamImg" class="camera-media hidden" alt="Stream Kamera Python YOLOv8" />
+
+                  <div id="cameraStandby" class="camera-standby">
+                    <div class="standby-tag">STREAM STANDBY</div>
+                    <h3>Kamera Anco / Python Bridge Belum Aktif</h3>
+                    <p>Klik <strong>Aktifkan Kamera Laptop</strong> untuk uji coba kamera langsung, atau jalankan Python bridge di <code>127.0.0.1:5050</code> untuk stream YOLOv8.</p>
+                  </div>
+                </div>
+
+                <div class="camera-card-foot">
+                  <span id="camFooterLeft">Kamera Anco #01 • Unit Shrimpie CV (Standby)</span>
+                  <span id="camFooterRight" class="mono">YOLOv8 • 1280×720</span>
+                </div>
+              </div>
+
+              <div class="side-stack">
+                <div class="info-card">
+                  <div class="info-card-head">
+                    <div>
+                      <strong>Hasil Deteksi &amp; Perekaman</strong>
+                    </div>
+                    <span class="info-tag">Real-time CV</span>
+                  </div>
+                  <dl class="kv-list">
+                    <div class="kv-row">
+                      <dt>Total Terdeteksi</dt>
+                      <dd id="valTotal" class="mono">: 0</dd>
+                    </div>
+                    <div class="kv-row">
+                      <dt>Rata-rata Panjang</dt>
+                      <dd id="valPanjang" class="mono">: 0.00 cm</dd>
+                    </div>
+                    <div class="kv-row">
+                      <dt>Rata-rata Berat</dt>
+                      <dd id="valBerat" class="mono">: 0.00 g</dd>
+                    </div>
+                    <div class="kv-row">
+                      <dt>Aktivitas Gerak</dt>
+                      <dd id="valGerak" class="mono">: 0.00 px/s</dd>
+                    </div>
+                    <div class="kv-row">
+                      <dt>Status Perekaman</dt>
+                      <dd id="recordStateText">: Siap</dd>
+                    </div>
+                  </dl>
+                  <button id="btnSaveRecord" type="button" class="btn-primary-full" style="margin-top:12px;">Simpan Rekaman ke Riwayat</button>
+                </div>
+
+                <div class="info-card">
+                  <div class="info-card-head">
+                    <strong>Status Perangkat &amp; Kolam</strong>
+                    <span class="status-ok-text">Online</span>
+                  </div>
+                  <ul class="device-status-list">
+                    <li><span>Unit Aktif</span><strong>Shrimpie 1</strong></li>
+                    <li><span>Lokasi Tambak</span><strong id="statusPondLocation">Belum diatur</strong></li>
+                    <li><span>Umur Budidaya</span><strong id="statusPondDoc">DOC 0 Hari</strong></li>
+                    <li><span>Mode Sinkronisasi</span><strong>Otomatis (5 detik)</strong></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="sparklines-grid">
+              <div class="spark-card">
+                <div class="spark-top">
+                  <div>
+                    <div class="spark-label">Rata-rata Panjang</div>
+                    <div id="sparkValPanjang" class="spark-number">0.00 <small>cm</small></div>
+                  </div>
+                  <span class="spark-badge">Tren sesi</span>
+                </div>
+                <div id="sparkContainerPanjang" class="spark-chart-wrap">
+                  <svg viewBox="0 0 240 86" class="spark-svg">
+                    <defs>
+                      <linearGradient id="gradPanjang" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    <path id="areaPanjang" fill="url(#gradPanjang)" />
+                    <path id="linePanjang" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+                    <line id="crosshairPanjang" x1="0" y1="4" x2="0" y2="84" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2" class="hidden" />
+                    <circle id="dotPanjang" cx="0" cy="0" r="3.5" fill="#38bdf8" class="hidden" />
+                  </svg>
+                  <div id="tooltipPanjang" class="spark-tooltip hidden">
+                    <span class="tt-date"></span>
+                    <strong class="tt-val"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="spark-card">
+                <div class="spark-top">
+                  <div>
+                    <div class="spark-label">Rata-rata Berat</div>
+                    <div id="sparkValBerat" class="spark-number">0.00 <small>gram</small></div>
+                  </div>
+                  <span class="spark-badge">Tren sesi</span>
+                </div>
+                <div id="sparkContainerBerat" class="spark-chart-wrap">
+                  <svg viewBox="0 0 240 86" class="spark-svg">
+                    <defs>
+                      <linearGradient id="gradBerat" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    <path id="areaBerat" fill="url(#gradBerat)" />
+                    <path id="lineBerat" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" />
+                    <line id="crosshairBerat" x1="0" y1="4" x2="0" y2="84" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2" class="hidden" />
+                    <circle id="dotBerat" cx="0" cy="0" r="3.5" fill="#10b981" class="hidden" />
+                  </svg>
+                  <div id="tooltipBerat" class="spark-tooltip hidden">
+                    <span class="tt-date"></span>
+                    <strong class="tt-val"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="spark-card">
+                <div class="spark-top">
+                  <div>
+                    <div class="spark-label">Aktivitas Gerak</div>
+                    <div id="sparkValGerak" class="spark-number">0.00 <small>px/s</small></div>
+                  </div>
+                  <span class="spark-badge">Tren sesi</span>
+                </div>
+                <div id="sparkContainerGerak" class="spark-chart-wrap">
+                  <svg viewBox="0 0 240 86" class="spark-svg">
+                    <defs>
+                      <linearGradient id="gradGerak" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#818cf8" stop-opacity="0.32" />
+                        <stop offset="100%" stop-color="#818cf8" stop-opacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    <path id="areaGerak" fill="url(#gradGerak)" />
+                    <path id="lineGerak" fill="none" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" />
+                    <line id="crosshairGerak" x1="0" y1="4" x2="0" y2="84" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2" class="hidden" />
+                    <circle id="dotGerak" cx="0" cy="0" r="3.5" fill="#818cf8" class="hidden" />
+                  </svg>
+                  <div id="tooltipGerak" class="spark-tooltip hidden">
+                    <span class="tt-date"></span>
+                    <strong class="tt-val"></strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBTAB BARU: KUALITAS AIR (4 NODE SENSOR: TDS, pH, DO, EC -> KOORDINATOR) -->
+          <div id="panel-kualitasair" class="tab-panel hidden">
+            <div class="wq-section">
+              <!-- ========================================= -->
+<!-- TAMBAKPINTAR MULTI NODE SELECTOR -->
+<!-- ========================================= 
+
+<style>
+    #tpWaterNode1[hidden],
+    #tpWaterNode2[hidden] {
+        display: none !important;
+    }
+
+    .tp-water-switch {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .tp-water-switch select {
+        min-width: 220px;
+    }
+</style>
+
+<div class="tp-water-switch">
+
+    <label for="tpWaterNodeSelect">
+        <strong>Pilih Tambak / Node</strong>
+    </label>
+
+    <select
+        id="tpWaterNodeSelect"
+        class="select-input"
+    >
+        <option value="1">
+            Tambak 1 - NODE_01
+        </option>
+
+        <option value="2" selected>
+            Tambak 2 - NODE_02 (ESP32)
+        </option>
+    </select>
+
+</div>
+
+<div id="tpWaterNode1" hidden>-->
+              <!-- ================================================== -->
+<!-- TAMBAKPINTAR MULTI NODE WATER QUALITY MONITORING    -->
+<!-- ================================================== -->
+
+<!-- Baris Kontrol Lokasi & Refresh Otomatis -->
+
+<div class="wq-toolbar">
+
+  <select
+    id="liveNodeSelect"
+    class="select-input wq-pond-select"
+    aria-label="Pilih Tambak"
+  >
+    <option value="NODE_01">
+      Tambak 1 - NODE 01
+    </option>
+
+    <option value="NODE_02" selected>
+      Tambak 2 - NODE 02 (ESP32)
+    </option>
+  </select>
+
+  <span class="wq-refresh-meta mono">
+    Refresh otomatis 1s
+  </span>
+
+</div>
+
+<!-- Kartu Status Kualitas Air -->
+
+<div class="rec-panel-card wq-status-card">
+
+  <div class="wq-status-top">
+
+    <div>
+
+      <span class="wq-sub-label">
+        Status Koneksi Perangkat
+      </span>
+
+      <div class="wq-status-row">
+
+        <span
+          id="liveStatusBadge"
+          class="wq-badge wq-badge-standby"
+        >
+          Standby
+        </span>
+
+        <small id="liveNodeSummary" class="mono">
+          NODE_02 - ESP32 DevKit V1
+        </small>
+
+      </div>
+
+    </div>
+
+    <div id="liveClockMeta" class="wq-loc-meta">
+      Menunggu data ESP32...
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Kartu Kontribusi Parameter -->
+
+<div class="rec-panel-card wq-contrib-card">
+
+  <h3>Level Parameter</h3>
+
+  <p id="liveDataMode" class="wq-contrib-note">
+    Data simulasi kualitas air dari ESP32
+    dengan empat potensiometer B10K.
+    Persentase menunjukkan posisi nilai
+    terhadap rentang tampilan, bukan
+    tingkat kesehatan air.
+  </p>
+
+  <div class="wq-bar-list">
+
+    <!-- TDS -->
+
+    <div class="wq-bar-item">
+
+      <div class="wq-bar-head">
+
+        <span>TDS (Total Dissolved Solids)</span>
+
+        <span id="livePctTds" class="mono">
+          0%
+        </span>
+
+      </div>
+
+      <div class="wq-track">
+
+        <div
+          id="liveBarTds"
+          class="wq-fill wq-fill-amber"
+          style="width:0%"
+        ></div>
+
+      </div>
+
+    </div>
+
+    <!-- DO -->
+
+    <div class="wq-bar-item">
+
+      <div class="wq-bar-head">
+
+        <span>Oksigen Terlarut (DO)</span>
+
+        <span id="livePctDo" class="mono">
+          0%
+        </span>
+
+      </div>
+
+      <div class="wq-track">
+
+        <div
+          id="liveBarDo"
+          class="wq-fill wq-fill-green"
+          style="width:0%"
+        ></div>
+
+      </div>
+
+    </div>
+
+    <!-- PH -->
+
+    <div class="wq-bar-item">
+
+      <div class="wq-bar-head">
+
+        <span>pH</span>
+
+        <span id="livePctPh" class="mono">
+          0%
+        </span>
+
+      </div>
+
+      <div class="wq-track">
+
+        <div
+          id="liveBarPh"
+          class="wq-fill wq-fill-blue"
+          style="width:0%"
+        ></div>
+
+      </div>
+
+    </div>
+
+    <!-- EC -->
+
+    <div class="wq-bar-item">
+
+      <div class="wq-bar-head">
+
+        <span>EC (Electrical Conductivity)</span>
+
+        <span id="livePctEc" class="mono">
+          0%
+        </span>
+
+      </div>
+
+      <div class="wq-track">
+
+        <div
+          id="liveBarEc"
+          class="wq-fill wq-fill-purple"
+          style="width:0%"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 4 Kartu Parameter Sensor -->
+
+<div class="wq-metrics-grid">
+
+  <!-- TDS -->
+
+  <div class="rec-panel-card wq-metric-card">
+
+    <div class="wq-m-top">
+
+      <div id="liveValTds" class="wq-m-val mono">
+        -- <small>ppm</small>
+      </div>
+
+      <span id="liveTagTds" class="wq-m-tag">
+        NODE 02 • TDS
+      </span>
+
+    </div>
+
+    <div class="wq-m-name">
+      TDS
+    </div>
+
+    <div id="liveRangeTds" class="wq-m-opt">
+      Rentang simulasi: 0–40000 ppm
+    </div>
+
+    <svg
+      id="liveSvgTds"
+      viewBox="0 0 220 64"
+      class="wq-spark-svg"
+    ></svg>
+
+  </div>
+
+  <!-- PH -->
+
+  <div class="rec-panel-card wq-metric-card">
+
+    <div class="wq-m-top">
+
+      <div id="liveValPh" class="wq-m-val mono">
+        --
+      </div>
+
+      <span id="liveTagPh" class="wq-m-tag">
+        NODE 02 • pH
+      </span>
+
+    </div>
+
+    <div class="wq-m-name">
+      pH
+    </div>
+
+    <div id="liveRangePh" class="wq-m-opt">
+      Rentang simulasi: 0–14
+    </div>
+
+    <svg
+      id="liveSvgPh"
+      viewBox="0 0 220 64"
+      class="wq-spark-svg"
+    ></svg>
+
+  </div>
+
+  <!-- DO -->
+
+  <div class="rec-panel-card wq-metric-card">
+
+    <div class="wq-m-top">
+
+      <div id="liveValDo" class="wq-m-val mono">
+        -- <small>mg/L</small>
+      </div>
+
+      <span id="liveTagDo" class="wq-m-tag">
+        NODE 02 • DO
+      </span>
+
+    </div>
+
+    <div class="wq-m-name">
+      Oksigen Terlarut (DO)
+    </div>
+
+    <div id="liveRangeDo" class="wq-m-opt">
+      Rentang simulasi: 0–20 mg/L
+    </div>
+
+    <svg
+      id="liveSvgDo"
+      viewBox="0 0 220 64"
+      class="wq-spark-svg"
+    ></svg>
+
+  </div>
+
+  <!-- EC -->
+
+  <div class="rec-panel-card wq-metric-card">
+
+    <div class="wq-m-top">
+
+      <div id="liveValEc" class="wq-m-val mono">
+        -- <small>mS/cm</small>
+      </div>
+
+      <span id="liveTagEc" class="wq-m-tag">
+        NODE 02 • EC
+      </span>
+
+    </div>
+
+    <div class="wq-m-name">
+      Electrical Conductivity
+    </div>
+
+    <div id="liveRangeEc" class="wq-m-opt">
+      Rentang simulasi: 0–60 mS/cm
+    </div>
+
+    <svg
+      id="liveSvgEc"
+      viewBox="0 0 220 64"
+      class="wq-spark-svg"
+    ></svg>
+
+  </div>
+
+</div>
+
+            </div><!-- /.wq-section -->
+          </div><!-- /#panel-kualitasair -->
+
+          <!-- SUBTAB 2: REKOMENDASI PENANGANAN -->
+          <div id="panel-rekomendasi" class="tab-panel hidden">
+            <div class="rec-panel-card">
+              <div class="rec-header">
+                <div>
+                  <h3>Rekomendasi Penanganan Budidaya</h3>
+                  <p id="recMeta" class="rec-meta">Belum ada data lokasi — tambahkan lokasi di Pengaturan</p>
+                </div>
+                <button type="button" class="btn-outline-sm" data-view-jump="ai">Buka Konsultasi AI Penuh</button>
+              </div>
+
+              <div class="rec-cards-grid">
+                <article class="rec-item">
+                  <span class="rec-badge ok">Optimal</span>
+                  <h4>Manajemen Pakan &amp; Anco</h4>
+                  <p>Dengan rata-rata berat <strong id="recBeratInline">0.00g</strong> dan panjang <strong id="recPanjangInline">0.00cm</strong>, pertahankan frekuensi pemberian pakan 4–5x/hari dan evaluasi sisa pakan anco 1,5 jam setelah tebar.</p>
+                </article>
+                <article class="rec-item">
+                  <span class="rec-badge info">Pemantauan</span>
+                  <h4>Oksigen Terlarut &amp; Kincir Air</h4>
+                  <p>Aktifkan kincir tambahan pada titik sudut kolam saat malam hingga dini hari agar kadar DO tetap di atas 4.5 mg/L dan aktivitas renang udang stabil.</p>
+                </article>
+                <article class="rec-item">
+                  <span class="rec-badge ok">Terkendali</span>
+                  <h4>Kualitas Air &amp; Salinitas</h4>
+                  <p>Lakukan pengecekan pH (7.5–8.3), suhu (28–30°C), dan transparansi air secara berkala terutama setelah hujan atau perubahan cuaca mendadak.</p>
+                </article>
+                <article class="rec-item">
+                  <span class="rec-badge info">Rutin</span>
+                  <h4>Kalibrasi Kamera Anco</h4>
+                  <p>Bersihkan lensa kamera anco dari biofouling setiap 3–5 hari agar deteksi objek YOLOv8 dan estimasi panjang/berat tetap presisi.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBTAB 3: ANALISIS PERTUMBUHAN (FILTER + 3 GRAFIK + DETAIL DATA HARIAN) -->
+          <div id="panel-analisis" class="tab-panel hidden">
+            <div class="analysis-stack">
+              <!-- Filter Bar Kolam & Rentang Tanggal -->
+              <div class="analysis-filter-bar">
+                <select id="analysisPondSelect" class="select-input analysis-pond-select" aria-label="Pilih Kolam atau Lokasi">
+                  <option value="">-- Belum ada lokasi --</option>
+                </select>
+
+                <div class="date-range-group">
+                  <span class="date-range-label">Dari</span>
+                  <input id="analysisDateFrom" type="date" class="date-range-input" aria-label="Tanggal Dari" />
+                </div>
+
+                <div class="date-range-group">
+                  <span class="date-range-label">Sampai</span>
+                  <input id="analysisDateTo" type="date" class="date-range-input" aria-label="Tanggal Sampai" />
+                </div>
+
+                <button id="btnStockingDate" type="button" class="stocking-date-btn" title="Set tanggal awal ke tanggal tebar / lokasi ditambahkan">
+                  <span class="stocking-ico">&#128197;</span>
+                  <span>Stocking Date</span>
+                </button>
+              </div>
+
+              <!-- Grafik 1: Tingkat Aktivitas (px/s) -->
+              <div class="rec-panel-card chart-section-card">
+                <div class="chart-card-header">
+                  <h3>Tingkat Aktivitas (px/s)</h3>
+                  <span class="chart-corner-ico purple" aria-hidden="true">&#120569;</span>
+                </div>
+                <div id="chartBoxAktivitas" class="multi-line-chart-wrap">
+                  <svg id="svgChartAktivitas" viewBox="0 0 760 215" class="multi-line-svg" role="img" aria-label="Grafik Tingkat Aktivitas"></svg>
+                  <div id="tooltipChartAktivitas" class="chart-hover-tooltip hidden">
+                    <span class="cht-date"></span>
+                    <strong class="cht-val purple"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Grafik 2: Rata-rata Panjang Tubuh (cm) -->
+              <div class="rec-panel-card chart-section-card">
+                <div class="chart-card-header">
+                  <h3>Rata-rata Panjang Tubuh (cm)</h3>
+                  <span class="chart-corner-ico green" aria-hidden="true">&#128207;</span>
+                </div>
+                <div id="chartBoxPanjang" class="multi-line-chart-wrap">
+                  <svg id="svgChartPanjang" viewBox="0 0 760 215" class="multi-line-svg" role="img" aria-label="Grafik Rata-rata Panjang Tubuh"></svg>
+                  <div id="tooltipChartPanjang" class="chart-hover-tooltip hidden">
+                    <span class="cht-date"></span>
+                    <strong class="cht-val green"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Grafik 3: Rata-rata Berat Tubuh (g) -->
+              <div class="rec-panel-card chart-section-card">
+                <div class="chart-card-header">
+                  <h3>Rata-rata Berat Tubuh (g)</h3>
+                  <span class="chart-corner-ico amber" aria-hidden="true">&#9878;</span>
+                </div>
+                <div id="chartBoxBerat" class="multi-line-chart-wrap">
+                  <svg id="svgChartBerat" viewBox="0 0 760 215" class="multi-line-svg" role="img" aria-label="Grafik Rata-rata Berat Tubuh"></svg>
+                  <div id="tooltipChartBerat" class="chart-hover-tooltip hidden">
+                    <span class="cht-date"></span>
+                    <strong class="cht-val amber"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tabel Detail Data Harian -->
+              <div class="rec-panel-card daily-detail-card">
+                <div class="rec-header" style="margin-bottom:10px;">
+                  <div>
+                    <h3>Detail Data Harian</h3>
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="data-table daily-detail-table">
+                    <thead>
+                      <tr>
+                        <th>Tanggal</th>
+                        <th>DOC</th>
+                        <th>Kolam</th>
+                        <th>Rata-rata Panjang Tubuh</th>
+                        <th>Rata-rata Berat Tubuh</th>
+                        <th>Tingkat Aktivitas</th>
+                        <th>Rincian</th>
+                        <th>Aksi</th>
+                        <th>Lokasi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dailyDetailTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBTAB 4: PETA & LOKASI TAMBAK -->
+          <div id="panel-peta" class="tab-panel hidden">
+            <div class="rec-panel-card">
+              <div class="rec-header">
+                <div>
+                  <h3>Peta &amp; Lokasi Tambak</h3>
+                  <p class="panel-desc">Tata letak petak tambak dan titik penempatan kamera anco</p>
+                </div>
+                <button type="button" class="btn-outline-sm" data-view-jump="webgis">Buka WebGIS Interaktif</button>
+              </div>
+
+              <div class="pond-map-preview">
+                <img id="pondAerialImg" src="pond_aerial.jpg" alt="Denah Udara Tambak" class="pond-aerial-img" />
+                <div id="pondSvgFallback" class="pond-svg-fallback hidden">
+                  <p>Denah udara tambak (<code>pond_aerial.jpg</code>) belum tersedia di folder lokal. Gunakan menu <strong>WebGIS</strong> untuk peta satelit interaktif.</p>
+                </div>
+                <div id="pondMiniCards" class="pond-map-overlay-cards"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: WEBGIS ==================== -->
+        <section id="view-webgis" class="page-view hidden">
+          <div class="webgis-layout">
+            <aside class="webgis-sidebar">
+              <h3>WebGIS Tracker</h3>
+              <p class="webgis-sub">Klik kolam atau perangkat untuk fokus peta</p>
+
+              <div class="webgis-group">
+                <div class="webgis-group-title">Daftar Kolam</div>
+                <div id="webgisPondList" class="webgis-list"></div>
+              </div>
+
+              <div class="webgis-group" style="margin-top:14px;">
+                <div class="webgis-group-title">Perangkat IoT &amp; Kamera</div>
+                <div id="webgisDeviceList" class="webgis-list"></div>
+              </div>
+            </aside>
+
+            <div class="webgis-map-wrap">
+              <div class="map-layer-switch" role="group" aria-label="Mode Peta">
+                <button id="btnMapNormal" type="button" class="map-layer-btn">Peta Normal</button>
+                <button id="btnMapSatellite" type="button" class="map-layer-btn active">Satelit</button>
+              </div>
+
+              <div id="leafletMap" class="leaflet-map-box"></div>
+
+              <div id="webgisDetailPopup" class="webgis-popup hidden">
+                <div class="wg-popup-head">
+                  <div>
+                    <strong id="wgPopupTitle">-</strong>
+                    <span id="wgPopupType" class="wg-badge">Kolam</span>
+                  </div>
+                  <button id="btnCloseWgPopup" type="button" class="icon-close-btn" aria-label="Tutup">&times;</button>
+                </div>
+                <dl class="kv-list">
+                  <div class="kv-row"><dt>Panjang</dt><dd id="wgPopupPanjang" class="mono">0.00 cm</dd></div>
+                  <div class="kv-row"><dt>Berat</dt><dd id="wgPopupBerat" class="mono">0.00 g</dd></div>
+                  <div class="kv-row"><dt>Aktivitas</dt><dd id="wgPopupAktivitas" class="mono">0.00 px/s</dd></div>
+                  <div class="kv-row"><dt>Update</dt><dd id="wgPopupWaktu">-</dd></div>
+                </dl>
+                <button id="btnWgLihatRiwayat" type="button" class="btn-primary-full" style="margin-top:10px;">Lihat Riwayat</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: REKOMENDASI AI ==================== -->
+        <section id="view-ai" class="page-view hidden">
+          <div class="ai-workspace">
+            <div class="ai-toolbar">
+              <div class="ai-pond-selector">
+                <label for="aiPondSelect"><strong>Konteks Kolam:</strong></label>
+                <select id="aiPondSelect" class="select-input">
+                  <option value="">-- Belum ada lokasi --</option>
+                </select>
+                <span id="aiSelectedPondBadge" class="info-tag">Belum Ada Lokasi</span>
+              </div>
+              <button id="btnRefreshAi" type="button" class="btn-outline-sm">Segarkan Analisis</button>
+            </div>
+
+            <div class="ai-metric-strip">
+              <div class="ai-strip-box"><span>Berat Rata-rata</span><strong id="aiStripBerat" class="mono">0.00 <small>gram</small></strong></div>
+              <div class="ai-strip-box"><span>Panjang Rata-rata</span><strong id="aiStripPanjang" class="mono">0.00 <small>cm</small></strong></div>
+              <div class="ai-strip-box"><span>Keaktifan</span><strong id="aiStripGerak" class="mono">0.00 <small>px/s</small></strong></div>
+              <div class="ai-strip-box"><span>Pembaruan Terakhir</span><strong id="aiStripDate">-</strong></div>
+            </div>
+
+            <div class="ai-quick-prompts">
+              <button type="button" class="ai-prompt-chip" data-prompt="Bagaimana rekomendasi pemberian pakan untuk kolam ini hari ini?">Rekomendasi Pakan Hari Ini</button>
+              <button type="button" class="ai-prompt-chip" data-prompt="Evaluasi tingkat keaktifan gerak udang dan kualitas air kolam.">Evaluasi Keaktifan &amp; Air</button>
+              <button type="button" class="ai-prompt-chip" data-prompt="Langkah pencegahan stres udang saat pergantian cuaca.">Pencegahan Stres Cuaca</button>
+            </div>
+
+            <div id="aiFullChatHistory" class="advisor-chat-history">
+              <div class="advisor-message-row">
+                <div class="advisor-avatar" aria-hidden="true">AI</div>
+                <div class="advisor-bubble-wrap">
+                  <span class="advisor-sender">tambakPINTAR Advisor</span>
+                  <div id="advisorWelcomeBubble" class="advisor-bubble">
+                    <p>Belum ada lokasi tambak yang ditambahkan. Silakan tambahkan lokasi kolam terlebih dahulu di menu <strong>Pengaturan</strong>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="aiFullChatForm" class="ai-chat-form">
+              <input id="aiFullChatInput" type="text" placeholder="Tanyakan strategi pakan, kualitas air, atau penanganan kolam..." autocomplete="off" required />
+              <button type="submit" class="btn-primary-sm">Kirim</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: RIWAYAT ==================== -->
+        <section id="view-riwayat" class="page-view hidden">
+          <div class="rec-panel-card">
+            <div class="rec-header">
+              <div>
+                <h3>Riwayat Deteksi &amp; Rekaman Anco</h3>
+                <p class="panel-desc">Catatan hasil pengukuran visi komputer, koordinat, dan berkas rekaman</p>
+              </div>
+              <div class="history-actions">
+                <input id="historySearchInput" type="text" class="history-search-input" placeholder="Cari unit, tanggal, video..." />
+                <button id="btnToggleAddHistory" type="button" class="btn-primary-sm">+ Tambah Data</button>
+                <button id="btnExportCsv" type="button" class="btn-outline-sm">Ekspor CSV</button>
+              </div>
+            </div>
+
+            <form id="historyCrudForm" class="crud-inline-form hidden">
+              <input id="editHistoryIndex" type="hidden" value="-1" />
+              <div class="crud-grid">
+                <label class="auth-field">
+                  <span>Unit / Kolam</span>
+                  <input id="histUnitInput" type="text" required />
+                </label>
+                <label class="auth-field">
+                  <span>Waktu</span>
+                  <input id="histTimeInput" type="text" required />
+                </label>
+                <label class="auth-field">
+                  <span>Panjang (cm)</span>
+                  <input id="histLengthInput" type="number" step="0.01" required />
+                </label>
+                <label class="auth-field">
+                  <span>Berat (g)</span>
+                  <input id="histWeightInput" type="number" step="0.01" required />
+                </label>
+                <label class="auth-field">
+                  <span>Gerak (px/s)</span>
+                  <input id="histSpeedInput" type="number" step="0.01" required />
+                </label>
+                <label class="auth-field">
+                  <span>Koordinat GPS</span>
+                  <input id="histGpsInput" type="text" required />
+                </label>
+                <label class="auth-field" style="grid-column:1 / -1;">
+                  <span>Berkas Video</span>
+                  <input id="histVideoInput" type="text" required />
+                </label>
+              </div>
+              <div class="crud-actions-row">
+                <button id="btnSubmitHistoryCrud" type="submit" class="btn-primary-sm">Simpan Rekaman</button>
+                <button id="btnCancelHistoryCrud" type="button" class="btn-ghost-sm">Batal</button>
+              </div>
+            </form>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Unit/Kolam</th>
+                    <th>Waktu</th>
+                    <th>Panjang (cm)</th>
+                    <th>Berat (g)</th>
+                    <th>Gerak (px/s)</th>
+                    <th>Koordinat GPS</th>
+                    <th>Berkas Video</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: PENGATURAN ==================== -->
+        <section id="view-pengaturan" class="page-view hidden">
+          <div class="settings-grid">
+            <div class="rec-panel-card">
+              <div class="rec-header">
+                <div>
+                  <h3>Konfigurasi Bridge &amp; Perangkat</h3>
+                  <p class="panel-desc">Atur endpoint Python YOLOv8 bridge, identitas perangkat, dan kredensial opsional</p>
+                </div>
+                <span id="settingsBridgeStatus" class="info-tag">Offline</span>
+              </div>
+
+              <form id="settingsForm" class="settings-form">
+                <label class="auth-field">
+                  <span>URL Python Bridge</span>
+                  <input id="cfgBridgeUrl" type="url" value="http://127.0.0.1:5050" required />
+                </label>
+                <div class="form-row-2">
+                  <label class="auth-field">
+                    <span>Device ID (UUID)</span>
+                    <input id="cfgDeviceId" type="text" value="1f42a0df-72fb-4c52-88b3-58b92d824fe3" required />
+                  </label>
+                  <label class="auth-field">
+                    <span>Nama Perangkat</span>
+                    <input id="cfgDeviceName" type="text" value="Shrimpie 1" required />
+                  </label>
+                </div>
+                <label class="auth-field">
+                  <span>Supabase URL (Opsional)</span>
+                  <input id="cfgSupabaseUrl" type="url" placeholder="https://xxxx.supabase.co" />
+                </label>
+                <label class="auth-field">
+                  <span>Supabase Anon Key (Opsional)</span>
+                  <input id="cfgSupabaseKey" type="password" placeholder="eyJ..." />
+                </label>
+                <div class="settings-btn-row">
+                  <button type="submit" class="btn-primary-full">Simpan Konfigurasi</button>
+                  <button id="btnTestBridge" type="button" class="btn-outline-sm">Tes Koneksi Bridge</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="rec-panel-card">
+              <div class="rec-header">
+                <div>
+                  <h3 id="pondCrudTitle">Kelola Lokasi Tambak &amp; Kolam</h3>
+                  <p class="panel-desc">Tambah, edit, atau hapus petak kolam dan koordinat GPS</p>
+                </div>
+                <button id="btnUseGps" type="button" class="btn-outline-sm">Ambil GPS Saat Ini</button>
+              </div>
+
+              <form id="addPondForm" class="settings-form">
+                <input id="editingPondKey" type="hidden" value="" />
+                <div class="form-row-2">
+                  <label class="auth-field">
+                    <span>Nama Kolam</span>
+                    <input id="pondNameInput" type="text" placeholder="Contoh: Kolam B1" required />
+                  </label>
+                  <label class="auth-field">
+                    <span>Wilayah / Blok</span>
+                    <input id="pondRegionInput" type="text" placeholder="Contoh: Blok B, Lamongan" />
+                  </label>
+                </div>
+                <div class="form-row-2">
+                  <label class="auth-field">
+                    <span>Latitude</span>
+                    <input id="pondLatInput" type="number" step="any" placeholder="-6.8831" required />
+                  </label>
+                  <label class="auth-field">
+                    <span>Longitude</span>
+                    <input id="pondLngInput" type="number" step="any" placeholder="112.4110" required />
+                  </label>
+                </div>
+                <div class="form-row-3">
+                  <label class="auth-field">
+                    <span>DOC (Hari)</span>
+                    <input id="pondDocInput" type="number" min="1" placeholder="45" />
+                  </label>
+                  <label class="auth-field">
+                    <span>Berat (g)</span>
+                    <input id="pondWeightInput" type="number" step="0.01" placeholder="0.00" />
+                  </label>
+                  <label class="auth-field">
+                    <span>Panjang (cm)</span>
+                    <input id="pondLengthInput" type="number" step="0.01" placeholder="0.00" />
+                  </label>
+                </div>
+                <div class="settings-btn-row">
+                  <button id="btnSavePondCrud" type="submit" class="btn-primary-full">Simpan Kolam</button>
+                  <button id="btnResetPondForm" type="button" class="btn-ghost-sm hidden">Batal Edit</button>
+                </div>
+              </form>
+
+              <div id="customPondList" class="custom-pond-list" style="margin-top:14px;"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button id="btnFloatingScrollTop" type="button" class="floating-scroll-top hidden" title="Kembali ke atas">&uarr; Atas</button>
+
+  <!-- Toast Notifikasi -->
+  <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <!-- ================================================== -->
+<!-- JAVASCRIPT ESP32 REALTIME TELEMETRY                 -->
+<!-- ================================================== -->
+
+<script>
+(function () {
+
+  const SERVER =
+    window.location.port === "5050"
+      ? window.location.origin
+      : "http://127.0.0.1:5050";
+
+  const $ = id => document.getElementById(id);
+
+  const selector = $("liveNodeSelect");
+
+  let selectedNode = selector.value;
+
+  let requestVersion = 0;
+
+  const config = {
+
+    Tds: {
+      key: "tds",
+      label: "TDS",
+      max: 40000,
+      decimals: 0,
+      unit: "ppm",
+      color: "#f59e0b"
+    },
+
+    Ph: {
+      key: "ph",
+      label: "pH",
+      max: 14,
+      decimals: 2,
+      unit: "",
+      color: "#38bdf8"
+    },
+
+    Do: {
+      key: "do",
+      label: "DO",
+      max: 20,
+      decimals: 2,
+      unit: "mg/L",
+      color: "#10b981"
+    },
+
+    Ec: {
+      key: "ec",
+      label: "EC",
+      max: 60,
+      decimals: 2,
+      unit: "mS/cm",
+      color: "#a78bfa"
+    }
+
+  };
+
+  // Histori terpisah untuk masing-masing tambak
+
+  const history = {
+
+    NODE_01: {
+      Tds: [],
+      Ph: [],
+      Do: [],
+      Ec: []
+    },
+
+    NODE_02: {
+      Tds: [],
+      Ph: [],
+      Do: [],
+      Ec: []
+    }
+
+  };
+
+  const lastSeen = {
+    NODE_01: null,
+    NODE_02: null
+  };
+
+  // ==========================================
+  // STATUS KONEKSI
+  // ==========================================
+
+  function setStatus(online, message) {
+
+    const badge = $("liveStatusBadge");
+
+    badge.textContent =
+      online ? "ONLINE" : "OFFLINE";
+
+    badge.style.color =
+      online ? "#10b981" : "#ef4444";
+
+    badge.style.backgroundColor =
+      online
+        ? "rgba(16,185,129,0.15)"
+        : "rgba(239,68,68,0.15)";
+
+    $("liveClockMeta").textContent = message;
+
+  }
+
+  // ==========================================
+  // RESET TAMPILAN SENSOR
+  // ==========================================
+
+  function clearValues() {
+
+    Object.keys(config).forEach(name => {
+
+      $("liveVal" + name).textContent = "--";
+
+      $("livePct" + name).textContent = "--";
+
+      $("liveBar" + name).style.width = "0%";
+
+      $("liveSvg" + name).innerHTML = "";
+
+    });
+
+  }
+
+  // ==========================================
+  // UPDATE LABEL NODE
+  // ==========================================
+
+  function updateNodeLabels() {
+
+    const isNode2 = selectedNode === "NODE_02";
+
+    const nodeLabel =
+      isNode2 ? "NODE 02" : "NODE 01";
+
+    $("liveNodeSummary").textContent =
+      isNode2
+        ? "NODE_02 - ESP32 DevKit V1"
+        : "NODE_01 - Sensor Koordinator";
+
+    $("liveDataMode").textContent =
+      isNode2
+        ? "MODE SIMULASI - ESP32 + 4 Potensiometer B10K."
+        : "Data sensor dari koordinator Tambak 1.";
+
+    Object.keys(config).forEach(name => {
+
+      $("liveTag" + name).textContent =
+        nodeLabel + " • " + config[name].label;
+
+    });
+
+    $("liveRangeTds").textContent =
+      isNode2
+        ? "Rentang simulasi: 0–40000 ppm"
+        : "Satuan: ppm";
+
+    $("liveRangePh").textContent =
+      isNode2
+        ? "Rentang simulasi: 0–14"
+        : "Satuan: pH";
+
+    $("liveRangeDo").textContent =
+      isNode2
+        ? "Rentang simulasi: 0–20 mg/L"
+        : "Satuan: mg/L";
+
+    $("liveRangeEc").textContent =
+      isNode2
+        ? "Rentang simulasi: 0–60 mS/cm"
+        : "Satuan: mS/cm";
+
+  }
+
+  // ==========================================
+  // GRAFIK SENSOR
+  // ==========================================
+
+  function drawGraph(name) {
+
+    const svg = $("liveSvg" + name);
+
+    const values = history[selectedNode][name];
+
+    if (values.length === 0) {
+
+      svg.innerHTML = "";
+
+      return;
+
+    }
+
+    const data =
+      values.length === 1
+        ? [values[0], values[0]]
+        : values;
+
+    const width = 220;
+    const height = 64;
+    const padding = 5;
+
+    const max = config[name].max;
+
+    const color = config[name].color;
+
+    const points = data.map((value, index) => {
+
+      const x =
+        padding +
+        index / (data.length - 1) *
+        (width - padding * 2);
+
+      const normalized =
+        Math.max(0, Math.min(1, value / max));
+
+      const y =
+        height - padding -
+        normalized * (height - padding * 2);
+
+      return [x, y];
+
+    });
+
+    const line = points.map((point, index) => {
+
+      return (
+        index === 0 ? "M" : "L"
+      ) + point[0] + " " + point[1];
+
+    }).join(" ");
+
+    const first = points[0];
+
+    const last = points[points.length - 1];
+
+    const area =
+      line +
+      " L" + last[0] + " " + height +
+      " L" + first[0] + " " + height +
+      " Z";
+
+    svg.innerHTML = `
+      <path
+        d="${area}"
+        fill="${color}"
+        opacity="0.15"
+      />
+      <path
+        d="${line}"
+        fill="none"
+        stroke="${color}"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <circle
+        cx="${last[0]}"
+        cy="${last[1]}"
+        r="3"
+        fill="${color}"
+      />
+    `;
+
+  }
+
+  // ==========================================
+  // UPDATE NILAI PARAMETER
+  // ==========================================
+
+  function updateSensor(name, value, newSample) {
+
+    const sensor = config[name];
+
+    if (!Number.isFinite(value)) {
+
+      $("liveVal" + name).textContent = "--";
+
+      $("livePct" + name).textContent = "--";
+
+      $("liveBar" + name).style.width = "0%";
+
+      $("liveSvg" + name).innerHTML = "";
+
+      return;
+
+    }
+
+    $("liveVal" + name).innerHTML =
+      value.toFixed(sensor.decimals) +
+      (
+        sensor.unit
+          ? " <small>" + sensor.unit + "</small>"
+          : ""
+      );
+
+    const percentage = Math.max(
+      0,
+      Math.min(100, value / sensor.max * 100)
+    );
+
+    $("livePct" + name).textContent =
+      percentage.toFixed(1) + "%";
+
+    $("liveBar" + name).style.width =
+      percentage + "%";
+
+    if (newSample) {
+
+      const list =
+        history[selectedNode][name];
+
+      list.push(value);
+
+      if (list.length > 60) {
+
+        list.shift();
+
+      }
+
+    }
+
+    drawGraph(name);
+
+  }
+
+  // ==========================================
+  // FETCH DATA BACKEND
+  // ==========================================
+
+  async function fetchSensorData() {
+
+    const node = selectedNode;
+
+    const version = ++requestVersion;
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+      () => controller.abort(),
+      2500
+    );
+
+    try {
+
+      // Endpoint sesuai node yang dipilih
+
+      const endpoint =
+        node === "NODE_02"
+          ? "/telemetry/NODE_02"
+          : "/api/sensors";
+
+      const response = await fetch(
+        SERVER + endpoint,
+        {
+          cache: "no-store",
+          signal: controller.signal
+        }
+      );
+
+      if (!response.ok) {
+
+        throw new Error(
+          "HTTP " + response.status
+        );
+
+      }
+
+      const data = await response.json();
+
+      // Abaikan respons lama jika pengguna
+      // sudah mengganti tambak.
+
+      if (version !== requestVersion) {
+
+        return;
+
+      }
+
+      // ======================================
+      // NODE 02 - ESP32
+      // ======================================
+
+      if (node === "NODE_02") {
+
+        if (
+          data.node_id !== "NODE_02" ||
+          data.online !== true
+        ) {
+
+          clearValues();
+
+          setStatus(
+            false,
+            "ESP32 belum mengirim data"
+          );
+
+          return;
+
+        }
+
+        const values = [
+          data.ph,
+          data.tds,
+          data.do,
+          data.ec
+        ];
+
+        if (!values.every(Number.isFinite)) {
+
+          throw new Error("Data sensor invalid");
+
+        }
+
+        const newSample =
+          data.last_seen !== lastSeen[node];
+
+        updateSensor("Tds", data.tds, newSample);
+
+        updateSensor("Ph", data.ph, newSample);
+
+        updateSensor("Do", data.do, newSample);
+
+        // Firmware ESP32 menggunakan uS/cm.
+        // Dashboard menggunakan mS/cm.
+
+        updateSensor(
+          "Ec",
+          data.ec / 1000,
+          newSample
+        );
+
+        lastSeen[node] = data.last_seen;
+
+        setStatus(
+          true,
+          "Tambak 2 • " +
+          new Date(
+            data.last_seen * 1000
+          ).toLocaleTimeString("id-ID")
+        );
+
+      }
+
+      // ======================================
+      // NODE 01 - KOORDINATOR LAMA
+      // ======================================
+
+      else {
+
+        const sensors = data.sensors || {};
+
+        let onlineCount = 0;
+
+        Object.keys(config).forEach(name => {
+
+          const key = config[name].key;
+
+          const sensor = sensors[key];
+
+          if (
+            sensor &&
+            sensor.online === true &&
+            Number.isFinite(sensor.value)
+          ) {
+
+            updateSensor(
+              name,
+              sensor.value,
+              true
+            );
+
+            onlineCount++;
+
+          } else {
+
+            updateSensor(name, null, false);
+
+          }
+
+        });
+
+        setStatus(
+          onlineCount > 0,
+          "Tambak 1 • " +
+          onlineCount + "/4 sensor online"
+        );
+
+      }
+
+    } catch (error) {
+
+      if (version !== requestVersion) {
+
+        return;
+
+      }
+
+      clearValues();
+
+      setStatus(
+        false,
+        "Gagal terhubung: " + error.message
+      );
+
+      console.error(
+        "[TAMBAKPINTAR]",
+        error
+      );
+
+    } finally {
+
+      clearTimeout(timeout);
+
+      if (version === requestVersion) {
+
+        setTimeout(fetchSensorData, 1000);
+
+      }
+
+    }
+
+  }
+
+  // ==========================================
+  // PILIH TAMBAK
+  // ==========================================
+
+  selector.addEventListener("change", function () {
+
+    selectedNode = this.value;
+
+    clearValues();
+
+    updateNodeLabels();
+
+    setStatus(
+      false,
+      "Menghubungkan perangkat..."
+    );
+
+    fetchSensorData();
+
+  });
+
+  // ==========================================
+  // START MONITORING
+  // ==========================================
+
+  updateNodeLabels();
+
+  fetchSensorData();
+
+})();
+</script>
+</body>
+</html>
